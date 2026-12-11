@@ -1,5 +1,6 @@
 load("@rules_dx//core/quality:fixtures.bzl", "real_source_target")
 load("@rules_dx//rust:defs.bzl", "rust_fuzz_test")
+load("//core:platform_key.bzl", "platform_constraints")
 load("//rust/tests:fuzz_link_tests.bzl", "fuzz_link_tests")
 load("//tools/coverage:sh_test.bzl", "sh_test")
 
@@ -32,10 +33,7 @@ sh_test(
         "@rules_dx//cli/runtime:dx_runtime",
     ],
     env = {"DX_RUNTIME_TOOL": "fuzz_run"},
-    target_compatible_with = [
-        "@platforms//cpu:x86_64",
-        "@platforms//os:linux",
-    ],
+    target_compatible_with = platform_constraints("linux_x86_64"),
 )
 
 real_source_target(
